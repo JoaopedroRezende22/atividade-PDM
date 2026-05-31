@@ -369,3 +369,5 @@ const styles = StyleSheet.create({
     fontSize: 14
   }
 });
+
+// Isso é tudo pessoal
