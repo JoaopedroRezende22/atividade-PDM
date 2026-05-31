@@ -21,6 +21,14 @@ import { useAuth } from "../contexts/AuthContext";
 import { api } from "../services/api";
 import { Category, CategoryPayload, Transaction, TransactionPayload } from "../types";
 
+// Função para formatar a moeda
+const formatCurrency = (value: number) => {
+  return value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  });
+};
+
 const now = new Date();
 
 export function HomeScreen() {
@@ -183,8 +191,12 @@ export function HomeScreen() {
               setYear(nextYear);
             }} />
 
-            <SummaryCards income={totals.income} expense={totals.expense} balance={totals.balance} />
-
+            <SummaryCards 
+              income={totals.income} 
+              expense={totals.expense} 
+              balance={totals.balance}
+            />
+            
             <View style={styles.actions}>
               <Pressable style={styles.primaryAction} onPress={openCreateTransaction}>
                 <Text style={styles.primaryActionText}>Nova transacao</Text>
@@ -195,11 +207,11 @@ export function HomeScreen() {
             </View>
 
             {chartData.length > 0 ? (
-              <View style={styles.chartSection}>
+              <View style={styles.chartCard}>
                 <Text style={styles.sectionTitle}>Despesas por categoria</Text>
                 <PieChart
                   data={chartData}
-                  width={Dimensions.get("window").width - 32}
+                  width={Dimensions.get("window").width - 64} 
                   height={190}
                   chartConfig={{
                     color: () => "#0F172A",
@@ -207,7 +219,7 @@ export function HomeScreen() {
                   }}
                   accessor="population"
                   backgroundColor="transparent"
-                  paddingLeft="4"
+                  paddingLeft="15"
                   absolute
                 />
               </View>
@@ -257,22 +269,22 @@ const styles = StyleSheet.create({
     backgroundColor: "#F8FAFC"
   },
   content: {
-    // Aumentei o padding horizontal para 20 para dar mais respiro nas bordas
-    paddingHorizontal: 20, 
-    paddingTop: 20, // Isso resolve o nome "Bem-vindo" colado no topo
-    paddingBottom: 32
+    paddingHorizontal: 24, 
+    paddingTop: 50, 
+    paddingBottom: 40
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 20, // Espaço maior entre o cabeçalho e o filtro
+    marginBottom: 20, 
   },
   welcome: {
     color: "#0F172A",
-    fontSize: 22, // Ajustei levemente o tamanho para não "gritar" tanto
-    fontWeight: "800",
-    maxWidth: '80%', // Evita que nomes muito longos batam no botão Sair
+    fontSize: 24, 
+    fontWeight: "900",
+    textTransform: 'capitalize',
+    maxWidth: '80%', 
   },
   subtitle: {
     color: "#64748B",
@@ -284,7 +296,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 8,
-    backgroundColor: "#F1F5F9" // Um tom de cinza mais leve
+    backgroundColor: "#F1F5F9" 
   },
   logoutText: {
     color: "#475569",
@@ -293,33 +305,34 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: "row",
-    gap: 12, // Espaçamento entre os botões
+    gap: 12, 
     marginTop: 20,
     marginBottom: 24,
-    width: '100%' // Garante ocupação total da largura
+    width: '100%' 
   },
   primaryAction: {
-    flex: 1, // Faz o botão "Nova Transação" ocupar metade da largura
-    height: 52, // Um pouco mais alto para facilitar o toque
+    flex: 1.2, 
+    height: 54, 
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12, // Bordas um pouco mais arredondadas (estética moderna)
+    borderRadius: 16, 
     backgroundColor: "#0F766E",
-    elevation: 2, // Sombra leve no Android
-    shadowColor: "#000", // Sombra no iOS
+    flexDirection:'row',
+    elevation: 4, 
+    shadowColor: "#000", 
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
   secondaryAction: {
-    flex: 1, // Faz o botão "Categorias" ocupar a outra metade exata
+    flex: 1, 
     height: 52,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 12,
-    borderWidth: 1,
+    borderRadius: 16,
+    borderWidth: 1.5,
     borderColor: "#CBD5E1",
-    backgroundColor: "#FFFFFF"
+    backgroundColor: "transparent"
   },
   primaryActionText: {
     color: "#FFFFFF",
@@ -331,13 +344,17 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     fontSize: 15
   },
-  chartSection: {
-    marginBottom: 24,
-    backgroundColor: '#FFF', // Colocar um fundo branco no gráfico ajuda na leitura
-    padding: 16,
+  chartCard: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#F1F5F9'
+    padding: 16,
+    marginTop: 10,
+    marginBottom: 24,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   sectionTitle: {
     color: "#1E293B",

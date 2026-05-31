@@ -1,5 +1,13 @@
 import { StyleSheet, Text, View } from "react-native";
-import { formatCurrency } from "../utils/currency";
+
+const formatCurrency = (value: number) => {
+  return value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  });
+};
+
+
 
 type Props = {
   income: number;
@@ -25,6 +33,8 @@ export function SummaryCards({ income, expense, balance }: Props) {
     </View>
   );
 }
+
+
 
 const styles = StyleSheet.create({
   container: {
