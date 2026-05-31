@@ -13,7 +13,7 @@ const defaultCategories = [
   },
   {
     name: "food",
-    displayName: "Alimentacao",
+    displayName: "Alimentação",
     icon: "utensils",
     background: "#F97316",
     isIncome: false,
@@ -37,9 +37,17 @@ const defaultCategories = [
   },
   {
     name: "education",
-    displayName: "Educacao",
+    displayName: "Educação",
     icon: "book-open",
     background: "#0F766E",
+    isIncome: false,
+    isDefault: true
+  },
+  {
+    name: "lazer",
+    displayName: "Lazer",
+    icon: "smile", // Certifique-se que seu app tem esse ícone (Lucide ou FontAwesome)
+    background: "#8B5CF6", 
     isIncome: false,
     isDefault: true
   }
