@@ -21,7 +21,6 @@ import { useAuth } from "../contexts/AuthContext";
 import { api } from "../services/api";
 import { Category, CategoryPayload, Transaction, TransactionPayload } from "../types";
 
-// Função para formatar a moeda
 const formatCurrency = (value: number) => {
   return value.toLocaleString('pt-BR', {
     style: 'currency',
