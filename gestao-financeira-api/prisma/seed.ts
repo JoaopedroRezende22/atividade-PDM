@@ -5,17 +5,17 @@ const prisma = new PrismaClient();
 const defaultCategories = [
   {
     name: "income",
-    displayName: "Receita",
+    displayName: "Salario", // Corrigido: De "Receita" para algo semântico e sem acento
     icon: "trending-up",
-    background: "#16A34A",
+    background: "#16A34A", // Verde
     isIncome: true,
     isDefault: true
   },
   {
     name: "food",
-    displayName: "Alimentação",
+    displayName: "Alimentacao", // Padronizado sem acento
     icon: "utensils",
-    background: "#F97316",
+    background: "#F97316", // Laranja
     isIncome: false,
     isDefault: true
   },
@@ -23,7 +23,7 @@ const defaultCategories = [
     name: "transport",
     displayName: "Transporte",
     icon: "car",
-    background: "#2563EB",
+    background: "#2563EB", // Azul
     isIncome: false,
     isDefault: true
   },
@@ -31,23 +31,23 @@ const defaultCategories = [
     name: "home",
     displayName: "Casa",
     icon: "home",
-    background: "#7C3AED",
+    background: "#7C3AED", // Roxo
     isIncome: false,
     isDefault: true
   },
   {
     name: "education",
-    displayName: "Educação",
+    displayName: "Educacao", // Padronizado sem acento
     icon: "book-open",
-    background: "#0F766E",
+    background: "#0F766E", // Verde escuro / Teal
     isIncome: false,
     isDefault: true
   },
   {
     name: "lazer",
     displayName: "Lazer",
-    icon: "smile", // Certifique-se que seu app tem esse ícone (Lucide ou FontAwesome)
-    background: "#8B5CF6", 
+    icon: "smile",
+    background: "#EC4899", // Corrigido: Rosa vibrante para diferenciar totalmente de "Casa"
     isIncome: false,
     isDefault: true
   }
