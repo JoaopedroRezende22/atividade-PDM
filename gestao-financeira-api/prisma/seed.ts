@@ -50,8 +50,17 @@ const defaultCategories = [
     background: "#EC4899", // Corrigido: Rosa vibrante para diferenciar totalmente de "Casa"
     isIncome: false,
     isDefault: true
-  }
+  },
+  {
+    name: "health",
+    displayName: "Saude", // Mantendo o padrão sem acento que combinamos
+    icon: "activity", // Ícone de batimento cardíaco/atividade
+    background: "#06B6D4", 
+    isIncome: false,
+    isDefault: true
+},
 ];
+  
 
 async function main() {
   for (const category of defaultCategories) {
